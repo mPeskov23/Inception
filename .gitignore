@@ -1,0 +1,24 @@
+# Environment variables
+srcs/.env
+.env
+
+# Secrets
+secrets/
+*.txt
+!secrets/README.md
+
+# SSL keys & certificates
+*.key
+*.crt
+*.pem
+
+# Data directories (host persistent storage)
+/home/*/data
+data/
+
+# OS and editor files
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
