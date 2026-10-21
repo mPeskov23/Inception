@@ -5,7 +5,7 @@ ENV_FILE    := $(COMPOSE_DIR)/.env
 SECRETS_DIR := ./secrets
 
 # Extract LOGIN and DATA_PATH from .env if present, otherwise default
-LOGIN       ?= $(shell grep -E '^LOGIN=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "mikhail")
+LOGIN       ?= $(shell grep -E '^LOGIN=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "mpeskov")
 DATA_PATH   ?= $(shell grep -E '^DATA_PATH=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "/home/$(LOGIN)/data")
 
 WP_DATA_DIR := $(DATA_PATH)/wordpress
