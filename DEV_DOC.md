@@ -20,7 +20,7 @@ newgrp docker
 ### Domain Name Configuration
 Map the project domain to localhost in `/etc/hosts`:
 ```bash
-echo "127.0.0.1 mikhail.42.fr" | sudo tee -a /etc/hosts
+echo "127.0.0.1 mpeskov.42.fr" | sudo tee -a /etc/hosts
 ```
 
 ### Configuration Files and Secrets Setup
@@ -32,12 +32,12 @@ The project structure separates configuration variables (`srcs/.env`) from sensi
    cp srcs/.env.example srcs/.env
    ```
    Key variables in `srcs/.env`:
-   - `LOGIN`: Learner username (`mikhail`).
-   - `DOMAIN_NAME`: Public virtual host (`mikhail.42.fr`).
-   - `DATA_PATH`: Base path for host persistence (`/home/mikhail/data`).
+   - `LOGIN`: Learner username (`mpeskov`).
+   - `DOMAIN_NAME`: Public virtual host (`mpeskov.42.fr`).
+   - `DATA_PATH`: Base path for host persistence (`/home/mpeskov/data`).
    - `MYSQL_DATABASE`: MariaDB database name (`inception_db`).
    - `MYSQL_USER`: MariaDB non-root user (`inception_user`).
-   - `WP_ADMIN_USER`: WordPress admin login (strictly non-admin, e.g. `mikhail_master`).
+   - `WP_ADMIN_USER`: WordPress admin login (strictly non-admin, e.g. `mpeskov_master`).
    - `WP_USER`: Second WordPress user (`regular_peer`).
 
 2. **Docker Secrets (`secrets/`)**:
@@ -64,7 +64,7 @@ make
 ```
 
 ### Execution Flow:
-1. **Target `prepare`**: Creates directories `/home/mikhail/data/wordpress` and `/home/mikhail/data/mariadb`, checks `.env` and initializes `secrets/`.
+1. **Target `prepare`**: Creates directories `/home/mpeskov/data/wordpress` and `/home/mpeskov/data/mariadb`, checks `.env` and initializes `secrets/`.
 2. **Target `build`**: Compiles all custom Dockerfiles located in `srcs/requirements/**` using `debian:bullseye` as the base image.
 3. **Target `up`**:
    - Creates the private bridge network `inception`.
@@ -135,7 +135,7 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/mikhail/data/mariadb
+      device: /home/mpeskov/data/mariadb
 
   wordpress_data:
     name: wordpress_data
@@ -143,16 +143,16 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/mikhail/data/wordpress
+      device: /home/mpeskov/data/wordpress
 ```
 
 ### Host Persistence Verification:
-- **WordPress Data**: Stored in `/home/mikhail/data/wordpress`. Contains WordPress core files, `wp-config.php`, themes, plugins, and uploaded media.
-- **MariaDB Data**: Stored in `/home/mikhail/data/mariadb`. Contains InnoDB data files, schemas, and table records.
+- **WordPress Data**: Stored in `/home/mpeskov/data/wordpress`. Contains WordPress core files, `wp-config.php`, themes, plugins, and uploaded media.
+- **MariaDB Data**: Stored in `/home/mpeskov/data/mariadb`. Contains InnoDB data files, schemas, and table records.
 
 ### Testing Persistence:
 1. Start the stack: `make`
-2. Create a test post in WordPress at `https://mikhail.42.fr/wp-admin`.
+2. Create a test post in WordPress at `https://mpeskov.42.fr/wp-admin`.
 3. Stop and destroy containers: `make down` (or `docker compose -f srcs/docker-compose.yml down`).
 4. Re-launch the containers: `make up`.
-5. Re-open `https://mikhail.42.fr`: The test post, theme configurations, and database changes remain completely intact!
+5. Re-open `https://mpeskov.42.fr`: The test post, theme configurations, and database changes remain completely intact!
