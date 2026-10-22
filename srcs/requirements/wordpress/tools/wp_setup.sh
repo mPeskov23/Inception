@@ -81,5 +81,5 @@ fi
 
 chown -R www-data:www-data /var/www/html
 
-echo "[WordPress] Starting php-fpm7.4 in foreground..."
-exec php-fpm7.4 -F
+echo "[WordPress] Starting php-fpm8.2 in foreground..."
+exec php-fpm8.2 -F

@@ -65,7 +65,7 @@ make
 
 ### Execution Flow:
 1. **Target `prepare`**: Creates directories `/home/mpeskov/data/wordpress` and `/home/mpeskov/data/mariadb`, checks `.env` and initializes `secrets/`.
-2. **Target `build`**: Compiles all custom Dockerfiles located in `srcs/requirements/**` using `debian:bullseye` as the base image.
+2. **Target `build`**: Compiles all custom Dockerfiles located in `srcs/requirements/**` using `debian:bookworm` as the base image.
 3. **Target `up`**:
    - Creates the private bridge network `inception`.
    - Initializes MariaDB, executing bootstrapping SQL routines to provision root credentials and database grants.

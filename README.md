@@ -6,7 +6,7 @@
 
 The **Inception** project is an infrastructure design and system administration exercise in the 42 curriculum. The goal is to build a secure, modular, and containerized microservices infrastructure on a virtual machine using **Docker** and **Docker Compose**, adhering to strict architectural and security constraints.
 
-Each service operates inside its own isolated container, built from custom Dockerfiles based on the penultimate stable version of Debian (`debian:bullseye`). Ready-made container images (such as pre-built WordPress or MariaDB images from DockerHub) are strictly prohibited, ensuring a deep understanding of container provisioning, daemon lifecycle management, and network orchestration.
+Each service operates inside its own isolated container, built from custom Dockerfiles based on the penultimate stable version of Debian (`debian:bookworm`). Ready-made container images (such as pre-built WordPress or MariaDB images from DockerHub) are strictly prohibited, ensuring a deep understanding of container provisioning, daemon lifecycle management, and network orchestration.
 
 ### Architectural Stack
 

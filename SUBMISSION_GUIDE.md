@@ -174,14 +174,14 @@ scp -P 2222 -r /path/to/Inception mpeskov@localhost:~/Inception
 
 ### 2. Проверка Makefile и сборки
 - [ ] Запуск `make` собирает все образы и поднимает стек.
-- [ ] Ни один Dockerfile не содержит тег `:latest` (используется `debian:bullseye`).
-- [ ] Ни один образ не скачивается готовым (запрещены готовые `wordpress`, `mariadb`, `nginx` из DockerHub — только базовый дистрибутив `debian:bullseye`).
+- [ ] Ни один Dockerfile не содержит тег `:latest` (используется `debian:bookworm`).
+- [ ] Ни один образ не скачивается готовым (запрещены готовые `wordpress`, `mariadb`, `nginx` из DockerHub — только базовый дистрибутив `debian:bookworm`).
 
 ### 3. Проверка безопасности и PID 1
 - [ ] Проверяющий посмотрит Dockerfiles и скрипты запуска.
 - [ ] **Вопрос**: Как запущены процессы?
   - **Ответ**: Все сервисы запущены в foreground как PID 1 (через `exec`).
-  - **Запрещено сабджектом**: `tail -f`, `sleep infinity`, `while true`, `bash` в качестве PID 1. В нашем проекте всё строго запускается штатными демонами (`exec nginx -g "daemon off;"`, `exec php-fpm7.4 -F`, `exec mysqld`).
+  - **Запрещено сабджектом**: `tail -f`, `sleep infinity`, `while true`, `bash` в качестве PID 1. В нашем проекте всё строго запускается штатными демонами (`exec nginx -g "daemon off;"`, `exec php-fpm8.2 -F`, `exec mysqld`).
 
 ### 4. Проверка NGINX и TLS
 - [ ] Порт **только 443** (порт 80 отсутствует).
