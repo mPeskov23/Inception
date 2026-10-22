@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by mikhail.*
+*This project has been created as part of the 42 curriculum by mpeskov.*
 
 # Inception — System Administration & Docker Infrastructure
 
@@ -46,7 +46,7 @@ Each service operates inside its own isolated container, built from custom Docke
 ### Prerequisites
 - Operating System: Linux (Debian 11/12 or Ubuntu recommended) in a Virtual Machine.
 - Required packages: `docker.io`, `docker-compose-plugin` (or `docker-compose`), `make`, `git`, `openssl`, `curl`.
-- Host configuration: Add `127.0.0.1 mikhail.42.fr` to `/etc/hosts`.
+- Host configuration: Add `127.0.0.1 mpeskov.42.fr` to `/etc/hosts`.
 
 ### Quick Start
 
@@ -64,7 +64,7 @@ Each service operates inside its own isolated container, built from custom Docke
    make
    ```
    This target:
-   - Creates host storage folders: `/home/mikhail/data/wordpress` and `/home/mikhail/data/mariadb`.
+   - Creates host storage folders: `/home/mpeskov/data/wordpress` and `/home/mpeskov/data/mariadb`.
    - Generates local secret files in `./secrets/` if absent.
    - Builds all custom Docker images without using `:latest`.
    - Starts all 8 microservices in detached mode.

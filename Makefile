@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mikhail <mikhail@student.42.fr>            +#+  +:+       +#+         #
+#    By: mpeskov <mpeskov@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/09/20 19:26:00 by mikhail           #+#    #+#              #
-#    Updated: 2026/09/20 19:26:00 by mikhail          #+#    #+#              #
+#    Created: 2026/09/20 19:26:00 by mpeskov           #+#    #+#              #
+#    Updated: 2026/09/20 19:26:00 by mpeskov          #+#    #+#              #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,7 @@ ENV_FILE    := $(COMPOSE_DIR)/.env
 SECRETS_DIR := ./secrets
 
 # Extract LOGIN and DATA_PATH from .env if present, otherwise default
-LOGIN       ?= $(shell grep -E '^LOGIN=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "mikhail")
+LOGIN       ?= $(shell grep -E '^LOGIN=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "mpeskov")
 DOMAIN_NAME ?= $(shell grep -E '^DOMAIN_NAME=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "$(LOGIN).42.fr")
 DATA_PATH   ?= $(shell grep -E '^DATA_PATH=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "/home/$(LOGIN)/data")
 

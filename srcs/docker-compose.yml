@@ -160,7 +160,7 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: ${DATA_PATH:-/home/mikhail/data}/mariadb
+      device: ${DATA_PATH:-/home/mpeskov/data}/mariadb
 
   wordpress_data:
     name: wordpress_data
@@ -168,7 +168,7 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: ${DATA_PATH:-/home/mikhail/data}/wordpress
+      device: ${DATA_PATH:-/home/mpeskov/data}/wordpress
 
 # ==============================================================================
 # Networks

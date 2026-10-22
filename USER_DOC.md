@@ -50,21 +50,21 @@ make restart  # Restart all containers
 
 ## 3. Accessing the Website and Administration Panels
 
-Ensure that `127.0.0.1 mikhail.42.fr` is configured in `/etc/hosts` on your browser host machine.
+Ensure that `127.0.0.1 mpeskov.42.fr` is configured in `/etc/hosts` on your browser host machine.
 
 ### Web Interfaces
 - **WordPress Website**:  
   Open your web browser and navigate to:  
-  `https://mikhail.42.fr`  
+  `https://mpeskov.42.fr`  
   *(Accept the self-signed SSL security warning during initial visit).*
 
 - **WordPress Administration Dashboard**:  
   Navigate to:  
-  `https://mikhail.42.fr/wp-login.php` or `https://mikhail.42.fr/wp-admin`
+  `https://mpeskov.42.fr/wp-login.php` or `https://mpeskov.42.fr/wp-admin`
 
 - **Database GUI (Adminer)**:  
   Navigate to:  
-  `https://mikhail.42.fr/adminer`  
+  `https://mpeskov.42.fr/adminer`  
   - **System**: `MySQL`
   - **Server**: `mariadb:3306`
   - **Username**: `inception_user` (or `root`)
@@ -73,11 +73,11 @@ Ensure that `127.0.0.1 mikhail.42.fr` is configured in `/etc/hosts` on your brow
 
 - **Static Portfolio Showcase**:  
   Navigate to:  
-  `https://mikhail.42.fr/static/`
+  `https://mpeskov.42.fr/static/`
 
 - **cAdvisor Metrics Dashboard**:  
   Navigate to:  
-  `https://mikhail.42.fr/cadvisor/`
+  `https://mpeskov.42.fr/cadvisor/`
 
 ---
 
@@ -87,7 +87,7 @@ Sensitive passwords and credentials are kept in the `./secrets/` directory on th
 
 | Secret File | Description | Default Role / Username |
 | :--- | :--- | :--- |
-| `secrets/wp_admin_password.txt` | WordPress administrator password | `mikhail_master` |
+| `secrets/wp_admin_password.txt` | WordPress administrator password | `mpeskov` |
 | `secrets/wp_user_password.txt` | WordPress standard author password | `regular_peer` |
 | `secrets/db_password.txt` | MariaDB application user password | `inception_user` |
 | `secrets/db_root_password.txt` | MariaDB root administrator password | `root` |
@@ -97,7 +97,7 @@ Sensitive passwords and credentials are kept in the `./secrets/` directory on th
 ### Connecting via FTP:
 You can connect to the WordPress files using any standard FTP client or terminal:
 ```bash
-ftp mikhail.42.fr 21
+ftp mpeskov.42.fr 21
 # User: ftpuser
 # Password: <content of secrets/ftp_password.txt>
 ```

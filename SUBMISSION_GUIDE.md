@@ -20,7 +20,7 @@
    - **Диск**: 15–20 ГБ (динамический VDI). *Совет: создавайте диск ВМ в директории `/goinfre` или `/sgoinfre`, чтобы не переполнять квоту профиля!*
 3. **Установка Debian**:
    - Выберите `Install` (текстовый установщик) или `Graphical Install`.
-   - Имя пользователя: укажите ваш **логин в 42** (например, `mikhail`). Это критично, так как данные должны сохраняться в `/home/login/data`.
+   - Имя пользователя: укажите ваш **логин в 42** (например, `mpeskov`). Это критично, так как данные должны сохраняться в `/home/login/data`.
    - При выборе компонентов ПО (`Software selection`): снимите галочку с Desktop Environment (графическая оболочка не обязательна и экономит RAM), оставьте только **SSH server** и **Standard system utilities**.
 
 ---
@@ -35,7 +35,7 @@ apt-get update && apt-get install -y sudo
 usermod -aG sudo <ваш_логин>
 exit
 ```
-Перезайдите под своим логином (`mikhail`).
+Перезайдите под своим логином (`mpeskov`).
 
 ### 2.2. Установка Docker, Docker Compose и Make
 Выполните установку необходимых пакетов в Debian:
@@ -90,17 +90,17 @@ make --version
 
 - **Внутри виртуальной машины**:
   ```bash
-  echo "127.0.0.1 mikhail.42.fr" | sudo tee -a /etc/hosts
+  echo "127.0.0.1 mpeskov.42.fr" | sudo tee -a /etc/hosts
   ```
 
 - **На хостовом компьютере (iMac 42)**:
   Откройте терминал на Mac и пропишите в `/etc/hosts`:
   ```bash
   # Если используете NAT с пробросом портов на localhost:
-  echo "127.0.0.1 mikhail.42.fr" | sudo tee -a /etc/hosts
+  echo "127.0.0.1 mpeskov.42.fr" | sudo tee -a /etc/hosts
 
   # Если используете Bridged Adapter (где 192.168.x.x — IP вашей ВМ):
-  # echo "192.168.x.x mikhail.42.fr" | sudo tee -a /etc/hosts
+  # echo "192.168.x.x mpeskov.42.fr" | sudo tee -a /etc/hosts
   ```
 
 ---
@@ -121,7 +121,7 @@ cd Inception
 Если проект лежит у вас на хосте (например, на Desktop):
 ```bash
 # На хостовой машине Mac:
-scp -P 2222 -r /path/to/Inception mikhail@localhost:~/Inception
+scp -P 2222 -r /path/to/Inception mpeskov@localhost:~/Inception
 ```
 
 ### Способ 3: Через Shared Folder (Общую папку) VirtualBox
@@ -188,21 +188,21 @@ scp -P 2222 -r /path/to/Inception mikhail@localhost:~/Inception
 - [ ] Проверка версий TLS:
   ```bash
   # Должно вернуть ошибку (TLSv1.0 и 1.1 запрещены):
-  curl -vk --tlsv1.1 --tls-max 1.1 https://mikhail.42.fr
+  curl -vk --tlsv1.1 --tls-max 1.1 https://mpeskov.42.fr
 
   # Должно успешно подключиться (TLSv1.2 и 1.3 разрешены):
-  curl -vk --tlsv1.2 https://mikhail.42.fr
-  curl -vk --tlsv1.3 https://mikhail.42.fr
+  curl -vk --tlsv1.2 https://mpeskov.42.fr
+  curl -vk --tlsv1.3 https://mpeskov.42.fr
   ```
-- [ ] В браузере открывается `https://mikhail.42.fr` (с подтверждением самоподписанного сертификата).
+- [ ] В браузере открывается `https://mpeskov.42.fr` (с подтверждением самоподписанного сертификата).
 
 ### 5. Проверка WordPress и пользователей
-- [ ] В админке WordPress (`https://mikhail.42.fr/wp-login.php`) или через терминал:
+- [ ] В админке WordPress (`https://mpeskov.42.fr/wp-login.php`) или через терминал:
   ```bash
   docker exec -it wordpress wp user list --allow-root --path=/var/www/html
   ```
 - [ ] **Требование сабджекта**: Создано минимум два пользователя:
-  1. Администратор (его имя **НЕ содержит** слово `admin` или `administrator`, в нашем случае: `mikhail_master`).
+  1. Администратор (его имя **НЕ содержит** слово `admin` или `administrator`, в нашем случае: `mpeskov`).
   2. Обычный пользователь (в нашем случае: `regular_peer`).
 
 ### 6. Проверка постоянства данных (Volumes & Persistence)
@@ -212,11 +212,11 @@ scp -P 2222 -r /path/to/Inception mikhail@localhost:~/Inception
   make down
   make up
   ```
-- [ ] Обновите страницу `https://mikhail.42.fr` — созданный пост остался на месте!
+- [ ] Обновите страницу `https://mpeskov.42.fr` — созданный пост остался на месте!
 - [ ] Проверьте директории на хосте:
   ```bash
-  ls -la /home/mikhail/data/wordpress
-  ls -la /home/mikhail/data/mariadb
+  ls -la /home/mpeskov/data/wordpress
+  ls -la /home/mpeskov/data/mariadb
   ```
   Файлы базы данных и WordPress реально сохраняются на диске виртуальной машины через Docker Named Volumes.
 
@@ -232,10 +232,10 @@ scp -P 2222 -r /path/to/Inception mikhail@localhost:~/Inception
 | Бонус | Как показать проверяющему |
 | :--- | :--- |
 | **Redis Cache** | В терминале ВМ: `docker exec -it wordpress wp redis status --allow-root --path=/var/www/html`. Статус должен быть `Connected`. Также можно запустить монитор Redis: `docker exec -it redis redis-cli monitor` и обновить страницу сайта — в консоли побегут команды кэширования. |
-| **FTP Server** | Выполните подключение: `ftp mikhail.42.fr 21` (логин: `ftpuser`, пароль из `secrets/ftp_password.txt`). Выполните `ls`, `put test.txt`. Файл появится в WordPress. |
-| **Adminer** | Откройте в браузере: `https://mikhail.42.fr/adminer`. Выберите сервер `mariadb`, логин `inception_user`, пароль из `secrets/db_password.txt`, база `inception_db`. Откроются таблицы WordPress. |
-| **Static Website** | Откройте: `https://mikhail.42.fr/static/`. Откроется стильный showcase на чистом Node.js (не PHP). |
-| **cAdvisor** | Откройте: `https://mikhail.42.fr/cadvisor/`. Откроется дашборд Google cAdvisor с графиками потребления CPU/RAM контейнерами в реальном времени. |
+| **FTP Server** | Выполните подключение: `ftp mpeskov.42.fr 21` (логин: `ftpuser`, пароль из `secrets/ftp_password.txt`). Выполните `ls`, `put test.txt`. Файл появится в WordPress. |
+| **Adminer** | Откройте в браузере: `https://mpeskov.42.fr/adminer`. Выберите сервер `mariadb`, логин `inception_user`, пароль из `secrets/db_password.txt`, база `inception_db`. Откроются таблицы WordPress. |
+| **Static Website** | Откройте: `https://mpeskov.42.fr/static/`. Откроется стильный showcase на чистом Node.js (не PHP). |
+| **cAdvisor** | Откройте: `https://mpeskov.42.fr/cadvisor/`. Откроется дашборд Google cAdvisor с графиками потребления CPU/RAM контейнерами в реальном времени. |
 
 ### 9. Вопрос для обоснования сервиса по выбору (cAdvisor):
 > **Вопрос проверяющего**: Зачем вам сервис cAdvisor и почему вы его выбрали?  
