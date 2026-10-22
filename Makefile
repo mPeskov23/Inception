@@ -18,6 +18,7 @@ SECRETS_DIR := ./secrets
 
 # Extract LOGIN and DATA_PATH from .env if present, otherwise default
 LOGIN       ?= $(shell grep -E '^LOGIN=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "mikhail")
+DOMAIN_NAME ?= $(shell grep -E '^DOMAIN_NAME=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "$(LOGIN).42.fr")
 DATA_PATH   ?= $(shell grep -E '^DATA_PATH=' $(ENV_FILE) 2>/dev/null | cut -d '=' -f2 || echo "/home/$(LOGIN)/data")
 
 WP_DATA_DIR := $(DATA_PATH)/wordpress
@@ -33,16 +34,23 @@ RED         := \033[0;31m
 BLUE        := \033[0;34m
 NC          := \033[0m
 
-.PHONY: all prepare build up down start stop restart logs status clean fclean re help
+.PHONY: all prepare hosts build up down start stop restart logs status clean fclean re help
 
-all: prepare build up
+all: hosts prepare build up
 	@echo "$(GREEN)[✓] Inception stack is up and running!$(NC)"
-	@echo "$(BLUE)Access WordPress:  https://$(LOGIN).42.fr$(NC)"
-	@echo "$(BLUE)Access Adminer:    https://$(LOGIN).42.fr/adminer$(NC)"
-	@echo "$(BLUE)Access Static App: https://$(LOGIN).42.fr/static/$(NC)"
-	@echo "$(BLUE)Access cAdvisor:   https://$(LOGIN).42.fr/cadvisor/$(NC)"
+	@echo "$(BLUE)Access WordPress:  https://$(DOMAIN_NAME)$(NC)"
+	@echo "$(BLUE)Access Adminer:    https://$(DOMAIN_NAME)/adminer$(NC)"
+	@echo "$(BLUE)Access Static App: https://$(DOMAIN_NAME)/static/$(NC)"
+	@echo "$(BLUE)Access cAdvisor:   https://$(DOMAIN_NAME)/cadvisor/$(NC)"
 
-prepare:
+hosts:
+	@if ! grep -q "$(DOMAIN_NAME)" /etc/hosts; then \
+		echo "$(YELLOW)[*] Adding $(DOMAIN_NAME) to /etc/hosts (requires sudo)...$(NC)"; \
+		echo "127.0.0.1 $(DOMAIN_NAME)" | sudo tee -a /etc/hosts >/dev/null; \
+		echo "$(GREEN)[✓] Added $(DOMAIN_NAME) to /etc/hosts.$(NC)"; \
+	fi
+
+prepare: hosts
 	@echo "$(YELLOW)[*] Preparing host data directories and secrets...$(NC)"
 	@mkdir -p $(WP_DATA_DIR) $(DB_DATA_DIR)
 	@mkdir -p $(SECRETS_DIR)
@@ -120,6 +128,7 @@ re: fclean all
 help:
 	@echo "Available targets:"
 	@echo "  all      : Prepare directories, build images and start containers"
+	@echo "  hosts    : Ensure DOMAIN_NAME is mapped in /etc/hosts"
 	@echo "  build    : Build all Docker images"
 	@echo "  up       : Start containers in background"
 	@echo "  down     : Stop and remove containers"
